@@ -1,0 +1,1 @@
+# Application screenshots\n\nAdd genuine screenshots captured from the running app before submission: event discovery/search, registration/login, booking confirmation and My Bookings, and admin event management. Screenshots are not fabricated.\n
