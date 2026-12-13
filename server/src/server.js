@@ -10,7 +10,7 @@ async function start() {
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
     const existing = await User.findOne({ email }).select("+password");
-    if (existing) { existing.role = "admin"; existing.password = process.env.ADMIN_PASSWORD; await existing.save(); }
+    if (existing) { if (existing.role !== "admin") { existing.role = "admin"; await existing.save(); } }
     else await User.create({ name: "Administrator", email, password: process.env.ADMIN_PASSWORD, role: "admin" });
   }
   app.listen(port, () => console.log(`API listening on port ${port}`));

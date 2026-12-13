@@ -35,7 +35,7 @@ CLIENT_URL=http://localhost:5173
 ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=change-this-before-running
 ```
-The admin account is created/updated at server startup only when both admin variables are present. Use a unique strong password and remove these variables after provisioning if desired.
+The admin account is created at server startup only when both admin variables are present and the email does not already exist; an existing account is promoted to admin without resetting its password. Use a unique strong password and remove these variables after provisioning if desired.
 
 Create `client/.env`:
 ```env
